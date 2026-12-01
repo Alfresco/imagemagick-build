@@ -142,7 +142,8 @@ jobs:
           group-id: org.imagemagick
           artifact-id: imagemagick-distribution
           repository-url: https://nexus.alfresco.com/nexus/content/repositories/thirdparty/
-          version: ${{ steps.variables.outputs.imagemagick_version }}-ci-${{ steps.variables.outputs.imagemagick_release }}
+          # Dot-separated so semver sorts it numerically; the bakery's updatecli filter matches this shape.
+          version: ${{ steps.variables.outputs.imagemagick_version }}.ci.${{ steps.variables.outputs.imagemagick_release }}
           generate-pom: false
           file: ImageMagick-${{ steps.variables.outputs.imagemagick_version }}.${{ matrix.target_arch }}.rpm
           classifier: ${{ matrix.nexus_classifier }}
@@ -270,7 +271,8 @@ jobs:
           group-id: org.imagemagick
           artifact-id: imagemagick-distribution
           repository-url: https://nexus.alfresco.com/nexus/content/repositories/thirdparty/
-          version: ${{ steps.variables.outputs.imagemagick_version }}-ci-${{ steps.variables.outputs.imagemagick_release }}
+          # Dot-separated so semver sorts it numerically; the bakery's updatecli filter matches this shape.
+          version: ${{ steps.variables.outputs.imagemagick_version }}.ci.${{ steps.variables.outputs.imagemagick_release }}
           generate-pom: false
           file: imagemagick-alfresco_${{ steps.variables.outputs.imagemagick_version }}_${{ env.PKG_ARCH }}.deb
           classifier: ${{ matrix.nexus_classifier }}
