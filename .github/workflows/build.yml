@@ -136,7 +136,7 @@ jobs:
         run: ls -R *.rpm
 
       - name: Deploy to nexus
-        uses: Alfresco/alfresco-build-tools/.github/actions/maven-deploy-file@16298278308f674c76542d61658da190e975e31c # v19.16.0
+        uses: Alfresco/alfresco-build-tools/.github/actions/maven-deploy-file@7c4c875597cb007653079e51a91b0fcfc7a0ab72 # v19.24.0
         if: startsWith(github.ref, 'refs/tags/v')
         with:
           group-id: org.imagemagick
@@ -264,7 +264,7 @@ jobs:
         run: ls -R *.deb
 
       - name: Deploy to nexus
-        uses: Alfresco/alfresco-build-tools/.github/actions/maven-deploy-file@16298278308f674c76542d61658da190e975e31c # v19.16.0
+        uses: Alfresco/alfresco-build-tools/.github/actions/maven-deploy-file@7c4c875597cb007653079e51a91b0fcfc7a0ab72 # v19.24.0
         if: startsWith(github.ref, 'refs/tags/v')
         with:
           group-id: org.imagemagick

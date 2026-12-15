@@ -51,7 +51,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Install Updatecli
-        uses: Alfresco/alfresco-build-tools/.github/actions/setup-updatecli@16298278308f674c76542d61658da190e975e31c # v19.16.0
+        uses: Alfresco/alfresco-build-tools/.github/actions/setup-updatecli@7c4c875597cb007653079e51a91b0fcfc7a0ab72 # v19.24.0
 
       - name: Run Updatecli in ${{ env.UPDATECLI_MODE }} mode
         run: updatecli pipeline ${{ env.UPDATECLI_MODE }}
