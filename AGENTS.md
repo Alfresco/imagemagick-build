@@ -35,7 +35,7 @@ Each format's `config.json` (`{base_image, target_arch, nexus_classifier}` list)
 1. Updatecli opens a PR for each new ImageMagick 7 release (see "Automated bumps" below). Otherwise, raise a PR by hand bumping [`imagemagick-version`](imagemagick-version) (adjusting the `after-checkout-*.sh` hooks if the new version needs it) and [`release-version`](release-version) — reset `release-version` to `1` when `imagemagick-version` changes, otherwise increment it.
 2. Once merged, tag: `git tag -s vN.N.N -m vN.N.N && git push --tags origin vN.N.N`.
 3. Draft a [new release](https://github.com/Alfresco/imagemagick-build/releases/new) from that tag using "Generate release notes".
-4. The tag push triggers `deploy_rpms`/`deploy_deb` in the workflow (gated on `refs/tags/v*`), publishing to Nexus with version `{imagemagick-version}-ci-{release-version}`.
+4. The tag push triggers `deploy_rpms`/`deploy_deb` in the workflow (gated on `refs/tags/v*`), publishing to Nexus with version `{imagemagick-version}.ci.{release-version}`, for example `7.1.2-36.ci.1`. The dots make semver compare `36` and `ci.10` as numbers, so updatecli in the bakery orders versions correctly. Older releases use `-ci-` (`7.1.2-36-ci-1`), which semver reads as one text identifier and ranks above every new version.
 
 ## CI workflow (`.github/workflows/build.yml`)
 
