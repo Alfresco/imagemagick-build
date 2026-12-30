@@ -50,6 +50,10 @@ override_dh_auto_configure:
 			--x-includes=/usr/include/X11 \
 			--x-libraries=/usr/lib/X11 \
 			--with-rsvg
+# dpkg-buildpackage exports SOURCE_DATE_EPOCH, which makes ImageMagick skip the
+# date:* properties that tests/cli-fx.tap reads. An empty value disables it.
+override_dh_auto_test:
+		SOURCE_DATE_EPOCH= dh_auto_test
 override_dh_shlibdeps:
 		dh_shlibdeps -- \
 			-xlibgs9
